@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+    <!-- PWA Manifest — required for Android TWA / Median.co packaging -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- App Identity -->
+    <title>Money Tracker</title>
+    <meta name="application-name" content="Money Tracker" />
+    <meta name="description" content="Modern Digital Banking & International Money Transfer App" />
+
+    <!-- Theme & Status Bar -->
+    <meta name="theme-color" content="#0F766E" />
+    <meta name="msapplication-TileColor" content="#0F766E" />
+
+    <!-- iOS PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Money Tracker" />
+    <link rel="apple-touch-icon" href="https://media.base44.com/images/public/69fdabac102db66d741fa29f/logo.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://media.base44.com/images/public/69fdabac102db66d741fa29f/logo.png" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://money-tracker.app/" />
+    <meta property="og:title" content="Money Tracker" />
+    <meta property="og:description" content="Modern Digital Banking & International Money Transfer App" />
+    <meta property="og:image" content="https://media.base44.com/images/public/69fdabac102db66d741fa29f/logo.png" />
+
+    <!-- Security: prevent search engine indexing of the private app -->
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Deep Linking Support for Android (App Links) -->
+    <link rel="assetlinks" href="/.well-known/assetlinks.json" />
+    <!-- Deep Linking Support for iOS (Universal Links) -->
+    <link rel="apple-app-site-association" href="/.well-known/apple-app-site-association" />
+
+    <!-- Preconnect to CDN origins for faster load -->
+    <link rel="preconnect" href="https://media.base44.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- OneSignal SDK is managed by react-onesignal npm package — no CDN script needed -->
+
+    <!-- Median.co / GoNative: edge-to-edge, status bar blends with app header -->
+    <!-- overlay=true → status bar is transparent, drawn over app content -->
+    <!-- style=light → white icons on the dark green header background -->
+    <meta name="median-statusbar-overlay" content="true" />
+    <meta name="median-statusbar-style" content="light" />
+    <meta name="median-statusbar-background-color" content="#0F766E" />
+
+    <style>
+      /* Hard-reset: no browser or WebView injected margin/padding on root elements */
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        /* Match the authentication/splash teal — eliminates color flash before React mounts */
+        background: #0F766E !important;
+      }
+      #root {
+        margin: 0 !important;
+        padding: 0 !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0F766E;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
